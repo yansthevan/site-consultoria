@@ -4,23 +4,25 @@ Site pessoal de apresentação da consultoria de Yan Begnini (Chapecó, SC). Tod
 
 ## Como editar o conteúdo
 
-Pelo painel em **yan.pro.br/admin**: entre com "Sign In Using Access Token" (token do GitHub com permissão de escrita em *Contents* neste repositório). Cada alteração publicada vira um commit no `main`, e a action monta e publica o site no cPanel em cerca de um minuto.
+Pelo painel em **yan.pro.br/admin**, feito sob medida para este site. O login é com um token do GitHub (fine-grained, só este repositório, com *Contents: Read and write* e *Actions: Read-only*). Cada "Salvar" vira um único commit no `main` (texto e fotos juntos), e a action monta e publica o site no cPanel em cerca de um minuto; o painel mostra o andamento no topo.
 
 - **Blog**: um arquivo Markdown por texto em `content/blog/`. "Rascunho" marcado = não aparece no site. As pautas sugeridas estão como rascunho.
 - **Páginas**: os textos de Início, Sobre, Consultoria e Blog ficam em `content/paginas/*.json`. Nos títulos, `*palavra*` vira itálico cobre; nos textos longos, linha em branco separa parágrafos.
 - **Contato e rodapé**: e-mail, WhatsApp, cidade e assinatura em `content/site.json`.
-- **Fotos**: enviadas pelo painel para `public/uploads/` (convertidas para WebP). Sem foto, a página mostra o espaço reservado com a descrição.
+- **Fotos**: enviadas pelo painel para `public/uploads/` (convertidas para WebP no navegador, até 2400 px). Sem foto, a página mostra o espaço reservado com a descrição.
 
 ## Estrutura
 
-Site estático gerado com [Astro](https://astro.build). Painel de conteúdo: [Sveltia CMS](https://sveltiacms.app).
+Site estático gerado com [Astro](https://astro.build), com painel de conteúdo próprio em `/admin`.
 
 - `content/`: todo o texto do site (editado pelo painel)
 - `src/pages/`: `index.astro` (início), `sobre.astro`, `consultoria.astro`, `blog/index.astro` (lista com filtros por tema), `blog/[slug].astro` (cada texto), `404.astro`
 - `src/layouts/Base.astro`: `<head>` com metatags, barra do topo e menu em tela cheia
 - `src/components/`: `Foto.astro` (foto ou espaço reservado), `Newsletter.astro` (rodapé do blog)
 - `src/lib/texto.ts`: formatação dos textos do painel (`*destaque*`, parágrafos, vídeo do YouTube/Vimeo, datas)
-- `public/admin/`: o painel (`index.html` e `config.yml`, que define os campos editáveis)
+- `src/pages/admin/index.astro` + `src/admin/`: o painel, que roda no navegador e grava no repositório pela API do GitHub
+  - `schema.js`: campos editáveis de cada página (para mudar um campo do site, ajuste aqui e no `.astro` da página)
+  - `main.js` (telas e rotas), `formularios.js`, `editor.js` (texto do blog em Markdown), `imagens.js`, `github.js`, `admin.css`
 - `public/assets/site.css`: estilos compartilhados e a cor de destaque (`--accent`)
 - `public/assets/site.js`: menu, barra do topo que some ao rolar, contadores animados, filtros do blog
 - `public/.htaccess`: endereços sem `.html` (`/sobre`, `/consultoria`, `/blog/titulo`); os antigos com `.html` redirecionam (301). A lista do blog fica em `/blog/`
