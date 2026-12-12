@@ -1,0 +1,29 @@
+/* Estilos compartilhados por todas as páginas */
+:root {
+  --accent: #B5643C; /* cobre: cor de destaque do site */
+  --ink: #0B0B0B;
+  --paper: #F2F2F2;
+}
+
+html { scroll-behavior: smooth; }
+
+/* Barra do topo: some ao rolar para baixo, volta ao rolar para cima */
+.site-header { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.site-header.is-hidden { transform: translateY(-110%); }
+
+/* Menu em tela cheia */
+.menu[hidden] { display: none; }
+body.menu-open { overflow: hidden; }
+
+/* Filtros do blog */
+.chip { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.chip.is-on { background: var(--ink); color: var(--paper); }
+.post[hidden] { display: none !important; }
+
+/* Espaços reservados para fotos (substituir por <img>) */
+[data-picture-slot] { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
