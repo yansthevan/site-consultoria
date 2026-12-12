@@ -10,6 +10,7 @@ Site pessoal de apresentação da consultoria de Yan Begnini (Chapecó, SC). Tod
 - `blog.html`: lista de posts com filtros por tema e assinatura por e-mail
 - `assets/site.css`: estilos compartilhados e a cor de destaque (`--accent`)
 - `assets/site.js`: menu em tela cheia, barra do topo que some ao rolar, contadores animados, filtros do blog
+- `.htaccess`: endereços sem `.html` (`/sobre`, `/consultoria`, `/blog`); os antigos com `.html` redirecionam (301). Links internos e assets usam caminhos absolutos (`/sobre`, `/assets/site.css`)
 
 HTML, CSS e JavaScript puros, sem dependências nem etapa de build. Os estilos de cada seção estão inline no HTML.
 
