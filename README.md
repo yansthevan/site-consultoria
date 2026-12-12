@@ -39,4 +39,4 @@ HTML, CSS e JavaScript puros, sem dependências nem etapa de build. Os estilos d
 - [ ] Newsletter: o formulário ainda não envia para nenhum serviço
 - [ ] Assinatura manuscrita do Yan no lugar do nome em texto, mais adiante
 - [x] Favicon: quadrado arredondado preto com "YB" em DM Serif Display (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`)
-- [ ] Imagem de compartilhamento (Open Graph)
+- [x] Imagem de compartilhamento (Open Graph): `og-image.png` (1200×630), com metatags og:/twitter: e canonical em cada página
