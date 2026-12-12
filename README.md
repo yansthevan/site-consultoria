@@ -37,4 +37,5 @@ HTML, CSS e JavaScript puros, sem dependências nem etapa de build. Os estilos d
 - [ ] Blog: os títulos atuais são sugestões de pauta e as datas estão como "[DATA]". Definir como publicar os posts toda semana (ex.: Astro com arquivos Markdown ou um CMS)
 - [ ] Newsletter: o formulário ainda não envia para nenhum serviço
 - [ ] Assinatura manuscrita do Yan no lugar do nome em texto, mais adiante
-- [ ] Favicon, imagem de compartilhamento (Open Graph) e publicação no domínio
+- [x] Favicon: quadrado arredondado preto com "YB" em DM Serif Display (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`)
+- [ ] Imagem de compartilhamento (Open Graph)
