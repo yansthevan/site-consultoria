@@ -17,6 +17,17 @@ jobs:
       - name: Baixar o código
         uses: actions/checkout@v4
 
+      - name: Instalar o Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Montar o site
+        run: |
+          npm ci
+          npm run build
+
       - name: Enviar arquivos por FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -30,9 +41,8 @@ jobs:
           # Pasta de destino relativa à pasta raiz da conta FTP. Sempre termina com "/".
           # Se a conta FTP já aponta para public_html (ou a pasta do domínio), deixe "./".
           server-dir: ./
+          # Envia só o site montado (pasta dist/).
+          local-dir: ./dist/
           exclude: |
             **/.git*
             **/.git*/**
-            .github/**
-            README.md
-            CLAUDE.md

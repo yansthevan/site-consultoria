@@ -1,0 +1,76 @@
+---
+// Estrutura comum a todas as páginas: <head>, barra do topo e menu em tela cheia.
+import site from '../../content/site.json';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  caminho: string; // ex.: "/", "/sobre", "/blog/meu-texto"
+  css: string; // estilos próprios da página
+  espacador?: boolean; // espaço sob a barra do topo (todas menos a inicial)
+  ogTipo?: string;
+  ogImagem?: string | null;
+}
+
+const { titulo, descricao, caminho, css, espacador = true, ogTipo = 'website', ogImagem } = Astro.props;
+const url = new URL(caminho, 'https://yan.pro.br').href;
+const imagem = new URL(ogImagem || '/og-image.png', 'https://yan.pro.br').href;
+const imagemPadrao = !ogImagem;
+const linkMenu = "font-family:'DM Serif Display',serif;font-size:clamp(44px,7vw,96px);line-height:1.15;text-decoration:none;";
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titulo}</title>
+<meta name="description" content={descricao}>
+<link rel="canonical" href={url}>
+<meta property="og:type" content={ogTipo}>
+<meta property="og:site_name" content={site.nome}>
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content={url}>
+<meta property="og:title" content={titulo}>
+<meta property="og:description" content={descricao}>
+<meta property="og:image" content={imagem}>
+{imagemPadrao && <meta property="og:image:width" content="1200">}
+{imagemPadrao && <meta property="og:image:height" content="630">}
+{imagemPadrao && <meta property="og:image:alt" content={site.assinatura}>}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500&display=swap">
+<style is:inline set:html={css}></style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div style="width:100%;background:#0B0B0B;color:#F2F2F2;overflow:hidden">
+<header class="site-header" style="position:fixed;top:0;left:0;right:0;z-index:40;box-sizing:border-box;padding:20px 6vw;display:flex;justify-content:space-between;align-items:center;color:#F2F2F2;mix-blend-mode:difference;transition:transform .45s cubic-bezier(.2,.7,.2,1)">
+<a href="/" style="font-family:'DM Serif Display',serif;font-size:24px;text-decoration:none;padding:10px 0">YB</a>
+<button type="button" id="menuBtn" aria-controls="menu" aria-expanded="false" style="background:none;border:0;color:inherit;font:inherit;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;min-height:44px;padding:0 4px;cursor:pointer">Menu</button>
+</header>
+<div id="menu" class="menu" hidden>
+<div style="position:fixed;inset:0;z-index:30;background:#0B0B0B;color:#F2F2F2;box-sizing:border-box;padding:110px 6vw 40px;display:flex;flex-direction:column;justify-content:space-between;gap:48px;overflow:auto">
+<nav style="display:flex;flex-direction:column;gap:4px;margin:auto 0">
+<a class="mi" href="/" data-close style={linkMenu + 'animation-delay:.05s'}>Início</a>
+<a class="mi" href="/sobre" data-close style={linkMenu + 'animation-delay:.12s'}>Sobre</a>
+<a class="mi" href="/consultoria" data-close style={linkMenu + 'animation-delay:.19s'}>Consultoria</a>
+<a class="mi" href="/blog/" data-close style={linkMenu + 'animation-delay:.26s'}>Blog</a>
+<a class="mi" href="#contato" data-close style={"font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(44px,7vw,96px);line-height:1.15;text-decoration:none;color:var(--accent);animation-delay:.33s"}>Contato</a>
+</nav>
+<div class="mi" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:14px;color:#9A9A9A;border-top:1px solid #2A2A2A;padding-top:24px;animation-delay:.45s">
+<a href={`mailto:${site.email}`} style="text-decoration:none">{site.email}</a>
+<a href={site.whatsapp_url} style="text-decoration:none">WhatsApp</a>
+<span>{site.cidade}</span>
+</div>
+</div>
+</div>
+{espacador && <div style="height:84px"></div>}
+<slot />
+</div>
+<script is:inline src="/assets/site.js" defer></script>
+</body>
+</html>

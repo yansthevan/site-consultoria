@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../../content/site.json';
+
+const css = `
+body{margin:0;background:#0B0B0B;font-family:Inter,system-ui,sans-serif}
+a{color:inherit}a:hover{opacity:.75}
+@keyframes up{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+.in1{animation:up 1.2s cubic-bezier(.2,.7,.2,1) both}
+.in2{animation:up 1.2s .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mi{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.mi{animation:mi .8s cubic-bezier(.2,.7,.2,1) both}
+`;
+---
+<Base titulo={`Página não encontrada · ${site.nome}`} descricao={site.assinatura} caminho="/404" css={css}>
+<section id="contato" style="min-height:calc(100vh - 84px);box-sizing:border-box;padding:48px 6vw;display:flex;flex-direction:column;justify-content:center">
+<div style="max-width:1200px;width:100%;margin:0 auto">
+<p class="in1" style="margin:0 0 24px;font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#9A9A9A">Erro 404</p>
+<h1 class="in1" style="margin:0;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(52px,8vw,120px);line-height:.95">Esta página não <em style="color:var(--accent)">existe.</em></h1>
+<a class="in2" href="/" style="display:inline-flex;align-items:center;min-height:44px;margin-top:40px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #F2F2F2">← Voltar para o início</a>
+</div>
+</section>
+</Base>

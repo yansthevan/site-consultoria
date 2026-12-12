@@ -1,0 +1,18 @@
+{
+  "seo": {
+    "titulo": "Blog · Yan Begnini",
+    "descricao": "Notas de gestão: textos semanais sobre gestão, estratégia, vendas e tecnologia."
+  },
+  "abertura": {
+    "rotulo": "Blog",
+    "titulo": "Notas de *gestão.*",
+    "texto": "Um texto novo toda semana sobre gestão, estratégia, vendas e tecnologia, escrito a partir do que eu vivi dentro de uma empresa."
+  },
+  "sem_textos": "Os primeiros textos chegam em breve. Assine abaixo para receber o primeiro por e-mail.",
+  "newsletter": {
+    "titulo": "Receba o texto da semana.",
+    "texto": "Um e-mail por semana, sem spam.",
+    "campo": "nome@empresa.com.br",
+    "botao": "Assinar"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "seo": {
+    "titulo": "Consultoria · Yan Begnini",
+    "descricao": "Consultoria de gestão de quem já fez: gestão, estratégia, comercial, tecnologia e aplicativos."
+  },
+  "abertura": {
+    "rotulo": "A consultoria",
+    "titulo": "Gestão de quem já fez, *dentro* da sua empresa.",
+    "texto": "Não é um relatório entregue e esquecido. Eu acompanho a empresa de perto, presencialmente, e trabalho junto com o dono e a equipe em cinco frentes."
+  },
+  "para_quem": {
+    "rotulo": "Para quem é",
+    "titulo": "A maioria das empresas trava em um destes dois pontos: o empresário ou não sabe *o que fazer* ou não consegue *fazer acontecer.*",
+    "texto": "Já vivi os dois lados. Por isso atuo nas duas frentes.",
+    "cartoes": [
+      {
+        "titulo": "Não sabe o que fazer",
+        "texto": "A empresa chegou a um patamar e parou de crescer. Ou cresceu rápido demais e os processos não acompanharam.\n\nTodo caminho à frente parece travado.",
+        "papel_rotulo": "Meu papel: estratégia",
+        "papel_texto": "Entro com diagnóstico e ferramentas de gestão para destravar o negócio e definir, junto com você, o próximo passo."
+      },
+      {
+        "titulo": "Não consegue fazer acontecer",
+        "texto": "Metas, planos e processos estão definidos e escritos. Mas a equipe não segue.\n\nE, pela proximidade com o time, fica difícil para o dono provocar a mudança necessária.",
+        "papel_rotulo": "Meu papel: execução",
+        "papel_texto": "Entro para executar junto: presente na operação, ao lado da equipe, cobrando metas, resultados e evolução constante."
+      }
+    ],
+    "fecho": "Em ambos os casos, a solução é mais simples do que parece. O primeiro passo é seu: me chamar para ajudar no seu negócio. Os próximos, damos *juntos.*",
+    "botao": "Dar o primeiro passo"
+  },
+  "frentes": [
+    {
+      "nome": "Gestão",
+      "resumo": "Saber onde a empresa ganha e perde dinheiro, e quem é responsável pelo quê.",
+      "itens": [
+        "DRE gerencial e fluxo de caixa que o dono entende",
+        "Ponto de equilíbrio e margem por produto ou serviço",
+        "Organograma, cargos e descrições de função",
+        "Políticas internas: comercial, salarial e de produção"
+      ]
+    },
+    {
+      "nome": "Estratégia",
+      "resumo": "Decidir para onde ir e, principalmente, o que deixar de fazer.",
+      "itens": [
+        "Diagnóstico da empresa e do mercado",
+        "Planejamento estratégico anual em uma página",
+        "Metas e prioridades por trimestre",
+        "Expansão para novas regiões, produtos ou canais"
+      ]
+    },
+    {
+      "nome": "Comercial",
+      "resumo": "Vender mais com previsibilidade, e não só na base do esforço.",
+      "itens": [
+        "Indicadores do funil e taxa de conversão",
+        "Implantação e uso real de um CRM",
+        "Política comercial, descontos e comissões",
+        "Rotina de acompanhamento da equipe de vendas"
+      ]
+    },
+    {
+      "nome": "Tecnologia",
+      "resumo": "Usar sistemas e inteligência artificial para tirar o trabalho repetitivo das mãos da equipe.",
+      "itens": [
+        "Mapeamento dos processos que podem ser automatizados",
+        "Escolha e implantação de sistemas como ERP e CRM",
+        "Inteligência artificial aplicada ao dia a dia da empresa",
+        "Painéis de indicadores atualizados sem planilha manual"
+      ]
+    },
+    {
+      "nome": "Aplicativos",
+      "resumo": "Ferramentas sob medida, feitas para o jeito que a sua empresa trabalha.",
+      "itens": [
+        "Apps internos para orçamentos, aprovações e produção",
+        "Desenvolvidos por mim, em semanas e não em meses",
+        "Integrados às planilhas e sistemas que já existem",
+        "Ajustados conforme o uso da equipe no dia a dia"
+      ]
+    }
+  ],
+  "como_funciona": {
+    "rotulo": "Como funciona",
+    "titulo": "Quatro etapas, do diagnóstico ao resultado.",
+    "etapas": [
+      { "titulo": "Diagnóstico", "texto": "Conversas com o dono e a equipe, e uma análise dos números para entender onde está o problema de verdade." },
+      { "titulo": "Plano", "texto": "Prioridades claras, com responsáveis e prazos, numa página que todo mundo entende." },
+      { "titulo": "Execução", "texto": "Presença na empresa, lado a lado com a equipe, para tirar o plano do papel." },
+      { "titulo": "Indicadores", "texto": "Acompanhamento dos números para medir o avanço e ajustar a rota." }
+    ]
+  },
+  "formato": {
+    "rotulo": "Formato",
+    "titulo": "Sob medida para cada empresa",
+    "texto": "Frequência, escopo e investimento são definidos depois do diagnóstico, de acordo com o tamanho e o momento da sua empresa.",
+    "botao": "Agendar um diagnóstico"
+  },
+  "contato": {
+    "titulo": "O primeiro diagnóstico começa com uma *conversa.*"
+  }
+}

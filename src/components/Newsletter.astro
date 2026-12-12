@@ -1,0 +1,24 @@
+---
+// Rodapé do blog e dos posts: assinatura por e-mail e contato.
+import site from '../../content/site.json';
+import blog from '../../content/paginas/blog.json';
+import { inline } from '../lib/texto';
+const n = blog.newsletter;
+---
+<section id="contato" style="padding:clamp(80px,10vw,140px) 6vw 48px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:40px">
+<div style="flex:1 1 420px">
+<h2 style="margin:0;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1" set:html={inline(n.titulo)}></h2>
+<p style="margin:20px 0 0;font-size:17px;line-height:1.7;font-weight:300;color:#BDBDBD" set:html={inline(n.texto)}></p>
+</div>
+<form style="flex:1 1 380px;display:flex;flex-wrap:wrap;gap:12px" class="js-newsletter">
+<label for="email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Seu e-mail</label>
+<input id="email" type="email" placeholder={n.campo} style="flex:1 1 220px;min-height:56px;box-sizing:border-box;padding:0 24px;border-radius:999px;border:1px solid #3A3A3A;background:transparent;color:#F2F2F2;font:inherit;font-size:15px">
+<button type="submit" style="min-height:56px;padding:0 32px;border-radius:999px;border:0;background:var(--accent);color:#0B0B0B;font:inherit;font-size:15px;font-weight:500;cursor:pointer">{n.botao}</button>
+</form>
+</div>
+<div style="max-width:1200px;margin:96px auto 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#9A9A9A;border-top:1px solid #2A2A2A;padding-top:24px">
+<span>{site.assinatura}</span>
+<a href={site.whatsapp_url} style="text-decoration:none">WhatsApp · {site.email}</a>
+</div>
+</section>
