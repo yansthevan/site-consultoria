@@ -1,0 +1,64 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { dataExtenso } from '../../lib/texto';
+import { postsPublicados } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await postsPublicados();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+
+const css = `
+body{margin:0;background:#0B0B0B;font-family:Inter,system-ui,sans-serif}
+a{color:inherit}a:hover{opacity:.75}
+@keyframes up{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+.in1{animation:up 1.2s cubic-bezier(.2,.7,.2,1) both}
+.in2{animation:up 1.2s .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mi{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.mi{animation:mi .8s cubic-bezier(.2,.7,.2,1) both}
+.texto{max-width:720px;margin:0 auto;font-size:clamp(17px,1.4vw,19px);line-height:1.8;font-weight:300}
+.texto>*:first-child{margin-top:0}
+.texto p,.texto ul,.texto ol{margin:0 0 1.4em}
+.texto li{margin:.4em 0}
+.texto h2{margin:2.2em 0 .6em;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.15}
+.texto h3{margin:1.8em 0 .5em;font-size:1.15em;font-weight:500}
+.texto strong{font-weight:500}
+.texto em{font-style:italic}
+.texto a{color:var(--accent);text-underline-offset:3px}
+.texto blockquote{margin:2em 0;padding:0 0 0 28px;border-left:2px solid var(--accent);font-family:'DM Serif Display',serif;font-size:clamp(24px,2.6vw,32px);line-height:1.35;font-weight:400}
+.texto blockquote p{margin:0}
+.texto img{display:block;max-width:100%;height:auto;margin:2em 0;border-radius:12px}
+.texto hr{border:0;border-top:1px solid #C8C8C8;margin:3em 0}
+.texto table{width:100%;border-collapse:collapse;margin:0 0 1.6em;font-size:.9em}
+.texto th,.texto td{text-align:left;padding:10px 12px;border-bottom:1px solid #C8C8C8}
+`;
+---
+<Base titulo={`${d.titulo} · Yan Begnini`} descricao={d.resumo || d.titulo} caminho={`/blog/${post.id}`} css={css} ogTipo="article" ogImagem={d.imagem}>
+
+<section style="padding:clamp(64px,9vw,120px) 6vw 64px">
+<div style="max-width:1200px;margin:0 auto">
+<p class="in1" style="margin:0 0 24px;font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#9A9A9A"><a href="/blog/" style="text-decoration:none">Blog</a> · {d.tema}</p>
+<h1 class="in1" style="margin:0;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(44px,6.5vw,96px);line-height:1;max-width:1100px">{d.titulo}</h1>
+{d.resumo && <p class="in2" style="margin:32px 0 0;font-size:clamp(17px,1.5vw,21px);line-height:1.7;font-weight:300;color:#BDBDBD;max-width:680px">{d.resumo}</p>}
+<p class="in2" style="margin:32px 0 0;font-size:14px;color:#9A9A9A">{dataExtenso(d.data)} · {post.minutos} min de leitura</p>
+</div>
+</section>
+
+<section style="background:#F2F2F2;color:#0B0B0B;padding:clamp(64px,8vw,120px) 6vw clamp(96px,10vw,140px)">
+{d.imagem && <img src={d.imagem} alt="" style="display:block;width:100%;max-width:1200px;margin:0 auto clamp(56px,7vw,96px);aspect-ratio:16 / 8;object-fit:cover;border-radius:12px" />}
+<article class="texto">
+<Content />
+</article>
+<div style="max-width:720px;margin:clamp(64px,8vw,96px) auto 0;border-top:1px solid #C8C8C8;padding-top:24px">
+<a href="/blog/" style="display:inline-flex;align-items:center;min-height:44px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #0B0B0B">← Todos os textos</a>
+</div>
+</section>
+
+<Newsletter />
+</Base>

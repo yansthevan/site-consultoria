@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import site from '../../content/site.json';
+import p from '../../content/paginas/sobre.json';
+import { inline, paragrafos, doisDigitos, videoEmbed } from '../lib/texto';
+
+const css = `
+body{margin:0;background:#0B0B0B;font-family:Inter,system-ui,sans-serif}
+a{color:inherit}a:hover{opacity:.75}
+@keyframes up{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+.in1{animation:up 1.2s cubic-bezier(.2,.7,.2,1) both}
+.in2{animation:up 1.2s .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rv{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 5% entry 55%}}
+@keyframes mi{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.mi{animation:mi .8s cubic-bezier(.2,.7,.2,1) both}
+`;
+
+type Foto = { imagem?: string | null; descricao?: string };
+type Bloco = {
+  tipo: string;
+  rotulo?: string;
+  titulo?: string;
+  texto?: string;
+  frase_final?: string;
+  link_texto?: string;
+  link_url?: string;
+  fotos?: Foto[];
+  video_url?: string;
+  video_legenda?: string;
+};
+const blocos = p.blocos as Bloco[];
+
+// Capítulos são numerados na ordem em que aparecem (01, 02, ...)
+let n = 0;
+const numerados = blocos.map((b) => ({ ...b, numero: b.tipo === 'capitulo' ? doisDigitos(++n) : '' }));
+
+const fundoClaro = 'background:#DCDCDC;color:#555;font-size:13px';
+const corpo = 'font-size:18px;line-height:1.8;font-weight:300';
+---
+<Base titulo={p.seo.titulo} descricao={p.seo.descricao} caminho="/sobre" css={css}>
+
+<section style="padding:clamp(64px,10vw,140px) 6vw clamp(64px,8vw,120px)">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-end">
+<div style="flex:999 1 520px;min-width:0">
+<p class="in1" style="margin:0 0 24px;font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#9A9A9A">{p.abertura.rotulo}</p>
+<h1 class="in1" style="margin:0;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(52px,8vw,120px);line-height:.95" set:html={inline(p.abertura.titulo)}></h1>
+<p class="in2" style="margin:40px 0 0;font-size:clamp(17px,1.5vw,21px);line-height:1.7;font-weight:300;color:#BDBDBD;max-width:620px" set:html={inline(p.abertura.texto)}></p>
+</div>
+<Foto imagem={p.abertura.retrato} descricao={p.abertura.retrato_descricao} classe="in2" carregarAntes caixa="flex:1 1 320px;aspect-ratio:4 / 5" fundo="background:#1C1C1C;color:#7A7A7A;font-size:13px" />
+</div>
+</section>
+
+<section style="background:#F2F2F2;color:#0B0B0B;padding:clamp(96px,12vw,180px) 6vw">
+<div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(96px,12vw,160px)">
+{numerados.map((b) => {
+  if (b.tipo === 'capitulo') return (
+    <div style="display:flex;flex-wrap:wrap;gap:32px 80px">
+    <div class="rv" style="flex:1 1 220px">
+    <p style="margin:0;font-family:'DM Serif Display',serif;font-size:clamp(48px,5vw,72px);line-height:1;color:var(--accent)">{b.numero}</p>
+    <p style="margin:12px 0 0;font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#555">{b.rotulo}</p>
+    </div>
+    <div style="flex:999 1 520px;min-width:0">
+    <h2 class="rv" style="margin:0;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(32px,4vw,56px);line-height:1.1" set:html={inline(b.titulo)}></h2>
+    {paragrafos(b.texto).map((t, i) => (
+      <p class="rv" style={`margin:${i === 0 ? 32 : 20}px 0 0;${corpo}`} set:html={t}></p>
+    ))}
+    {b.frase_final && <p class="rv" style="margin:48px 0 0;font-family:'DM Serif Display',serif;font-size:clamp(28px,3vw,40px);line-height:1.25" set:html={inline(b.frase_final)}></p>}
+    {b.link_texto && b.link_url && <a class="rv" href={b.link_url} style="display:inline-flex;align-items:center;min-height:44px;margin-top:32px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #0B0B0B">{b.link_texto}</a>}
+    </div>
+    </div>
+  );
+  if (b.tipo === 'fotos') {
+    const fotos = b.fotos || [];
+    if (fotos.length === 1) return (
+      <Foto imagem={fotos[0].imagem} descricao={fotos[0].descricao} classe="rv" caixa="width:100%;aspect-ratio:16 / 7" fundo={fundoClaro} />
+    );
+    return (
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+      {fotos.map((f) => <Foto imagem={f.imagem} descricao={f.descricao} classe="rv" caixa="aspect-ratio:4 / 3;width:100%" fundo={fundoClaro} />)}
+      </div>
+    );
+  }
+  if (b.tipo === 'destaque') {
+    const video = videoEmbed(b.video_url);
+    return (
+      <div class="rv" style="background:#0B0B0B;color:#F2F2F2;border-radius:16px;padding:clamp(40px,6vw,88px);display:flex;flex-wrap:wrap;gap:40px 72px;align-items:center">
+      <div style="flex:999 1 480px;min-width:0">
+      <p style="margin:0 0 20px;font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#9A9A9A">{b.rotulo}</p>
+      <h2 style="margin:0;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(36px,4.5vw,64px);line-height:1.05" set:html={inline(b.titulo)}></h2>
+      {paragrafos(b.texto).map((t, i) => (
+        <p style={`margin:${i === 0 ? 32 : 20}px 0 0;${corpo};color:#D6D6D6`} set:html={t}></p>
+      ))}
+      </div>
+      {video
+        ? <div style="flex:1 1 100%;aspect-ratio:16 / 9;background:#1C1C1C;border:1px solid #2A2A2A;border-radius:12px;overflow:hidden"><iframe src={video} title={b.video_legenda || 'Vídeo'} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0;display:block"></iframe></div>
+        : <div style="flex:1 1 100%;aspect-ratio:16 / 9;background:#1C1C1C;border:1px solid #2A2A2A;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#9A9A9A">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="31" stroke="#F2F2F2" stroke-width="1.5"></circle><path d="M26 21v22l18-11z" fill="#F2F2F2"></path></svg>
+          <p style="margin:0;font-size:13px;letter-spacing:0.16em;text-transform:uppercase">{b.video_legenda} · [LINK DO VÍDEO]</p>
+          </div>}
+      </div>
+    );
+  }
+  return null;
+})}
+</div>
+</section>
+
+<section style="padding:clamp(96px,12vw,180px) 6vw">
+<div style="max-width:1200px;margin:0 auto">
+<p class="rv" style="margin:0 0 48px;font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#9A9A9A">{p.arquivo.rotulo}</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+{p.arquivo.fotos.map((f) => <Foto imagem={f.imagem} descricao={f.descricao} classe="rv" caixa="aspect-ratio:1 / 1;width:100%" fundo="background:#1C1C1C;color:#7A7A7A;font-size:12px" />)}
+</div>
+</div>
+</section>
+
+<section id="contato" style="padding:clamp(64px,8vw,120px) 6vw 48px;border-top:1px solid #2A2A2A">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:32px">
+<h2 style="margin:0;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1" set:html={inline(p.contato.titulo)}></h2>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<a href={site.whatsapp_url} style="display:inline-flex;align-items:center;min-height:56px;padding:0 36px;border-radius:999px;background:var(--accent);color:#0B0B0B;text-decoration:none;font-size:15px;font-weight:500">{site.whatsapp_botao}</a>
+<a href={`mailto:${site.email}`} style="display:inline-flex;align-items:center;min-height:56px;padding:0 36px;border-radius:999px;border:1px solid #F2F2F2;text-decoration:none;font-size:15px">{site.email}</a>
+</div>
+</div>
+<div style="max-width:1200px;margin:72px auto 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#9A9A9A;border-top:1px solid #2A2A2A;padding-top:24px">
+<span>{site.assinatura}</span>
+<span>{site.cidade}</span>
+</div>
+</section>
+</Base>

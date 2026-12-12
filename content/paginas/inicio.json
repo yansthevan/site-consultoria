@@ -1,0 +1,38 @@
+{
+  "seo": {
+    "titulo": "Yan Begnini · Estratégia e Gestão",
+    "descricao": "Yan Begnini · Estratégia e Gestão. Consultoria de gestão, estratégia, comercial e tecnologia para empresas."
+  },
+  "abertura": {
+    "titulo": "Yan Begnini",
+    "subtitulo": "Estratégia e Gestão"
+  },
+  "sobre": {
+    "rotulo": "Sobre",
+    "titulo": "Da comunicação social para a *indústria.*",
+    "texto": "Comecei a vida acadêmica na área da comunicação: entrei em Publicidade e Propaganda e migrei para Produção Audiovisual. Aos poucos fui para a gestão, com um MBA em Estratégia de Negócios e outro em Gestão Comercial pela FGV. Em 2020 fui cofundador de uma indústria de soluções para o varejo e, até o fim dessa trajetória, atuando como diretor executivo, passei por todas as áreas: financeiro, comercial, produção, pessoas e operações de campo.\n\nA empresa continua firme e forte no mercado, mas saí para realizar o desejo de ajudar quem está na situação em que um dia eu também estive.\n\nÉ com essa experiência e esse desejo que pretendo elevar os resultados de muitas outras empresas, assim como fiz na minha.",
+    "link_texto": "Ler a história completa →"
+  },
+  "numeros": {
+    "rotulo": "Em números",
+    "itens": [
+      { "valor": 17, "sufixo": "×", "descricao": "o faturamento, seis anos após minha entrada na empresa" },
+      { "valor": 60, "sufixo": "+", "descricao": "pessoas no grupo, cerca de 50 só na fábrica" },
+      { "valor": 5, "sufixo": "", "descricao": "marcas construídas dentro do mesmo grupo" }
+    ]
+  },
+  "como_trabalho": {
+    "rotulo": "Como trabalho",
+    "titulo": "Presente na empresa, olhando o todo.",
+    "link_texto": "Ver a consultoria em detalhes →",
+    "itens": [
+      { "titulo": "Finanças", "texto": "DRE, ponto de equilíbrio e fluxo de caixa que mostram onde a empresa realmente ganha dinheiro." },
+      { "titulo": "Gestão", "texto": "Indicadores, processos e políticas internas para decidir com clareza e menos improviso." },
+      { "titulo": "Pessoas e produção", "texto": "Estrutura, cargos e rotina de produção organizados para a empresa crescer sem depender do dono." }
+    ]
+  },
+  "contato": {
+    "rotulo": "Contato",
+    "titulo": "Vamos *conversar?*"
+  }
+}

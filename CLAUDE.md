@@ -2,17 +2,31 @@
 
 Site pessoal de apresentação da consultoria de Yan Begnini (Chapecó, SC). Todo o conteúdo é em português do Brasil.
 
+## Como editar o conteúdo
+
+Pelo painel em **yan.pro.br/admin**: entre com "Sign In Using Access Token" (token do GitHub com permissão de escrita em *Contents* neste repositório). Cada alteração publicada vira um commit no `main`, e a action monta e publica o site no cPanel em cerca de um minuto.
+
+- **Blog**: um arquivo Markdown por texto em `content/blog/`. "Rascunho" marcado = não aparece no site. As pautas sugeridas estão como rascunho.
+- **Páginas**: os textos de Início, Sobre, Consultoria e Blog ficam em `content/paginas/*.json`. Nos títulos, `*palavra*` vira itálico cobre; nos textos longos, linha em branco separa parágrafos.
+- **Contato e rodapé**: e-mail, WhatsApp, cidade e assinatura em `content/site.json`.
+- **Fotos**: enviadas pelo painel para `public/uploads/` (convertidas para WebP). Sem foto, a página mostra o espaço reservado com a descrição.
+
 ## Estrutura
 
-- `index.html`: página inicial (abertura com o nome, sobre resumido, números, como trabalho, contato)
-- `sobre.html`: biografia completa (capítulos 01 a 04, quadro "Metade da minha vida" com vídeo institucional, galeria de arquivo)
-- `consultoria.html`: a consultoria (para quem é, cinco frentes, como funciona, formato, contato)
-- `blog.html`: lista de posts com filtros por tema e assinatura por e-mail
-- `assets/site.css`: estilos compartilhados e a cor de destaque (`--accent`)
-- `assets/site.js`: menu em tela cheia, barra do topo que some ao rolar, contadores animados, filtros do blog
-- `.htaccess`: endereços sem `.html` (`/sobre`, `/consultoria`, `/blog`); os antigos com `.html` redirecionam (301). Links internos e assets usam caminhos absolutos (`/sobre`, `/assets/site.css`)
+Site estático gerado com [Astro](https://astro.build). Painel de conteúdo: [Sveltia CMS](https://sveltiacms.app).
 
-HTML, CSS e JavaScript puros, sem dependências nem etapa de build. Os estilos de cada seção estão inline no HTML.
+- `content/`: todo o texto do site (editado pelo painel)
+- `src/pages/`: `index.astro` (início), `sobre.astro`, `consultoria.astro`, `blog/index.astro` (lista com filtros por tema), `blog/[slug].astro` (cada texto), `404.astro`
+- `src/layouts/Base.astro`: `<head>` com metatags, barra do topo e menu em tela cheia
+- `src/components/`: `Foto.astro` (foto ou espaço reservado), `Newsletter.astro` (rodapé do blog)
+- `src/lib/texto.ts`: formatação dos textos do painel (`*destaque*`, parágrafos, vídeo do YouTube/Vimeo, datas)
+- `public/admin/`: o painel (`index.html` e `config.yml`, que define os campos editáveis)
+- `public/assets/site.css`: estilos compartilhados e a cor de destaque (`--accent`)
+- `public/assets/site.js`: menu, barra do topo que some ao rolar, contadores animados, filtros do blog
+- `public/.htaccess`: endereços sem `.html` (`/sobre`, `/consultoria`, `/blog/titulo`); os antigos com `.html` redirecionam (301). A lista do blog fica em `/blog/`
+- `.github/workflows/deploy.yml`: a cada push no `main`, roda `npm run build` e envia a pasta `dist/` por FTPS para a `public_html`
+
+Os estilos de cada seção continuam inline no HTML, como no site original. Para rodar localmente: `npm install` e `npm run dev`.
 
 ## Identidade visual
 
@@ -33,9 +47,9 @@ HTML, CSS e JavaScript puros, sem dependências nem etapa de build. Os estilos d
 
 ## Pendências
 
-- [ ] Fotos: substituir cada `div[data-picture-slot]` por `<img>` (retrato, fotos de arquivo, galeria com 6 fotos)
-- [ ] Vídeo institucional em `sobre.html`: trocar o espaço "[LINK DO VÍDEO]" por um embed do YouTube ou Vimeo
-- [ ] Blog: os títulos atuais são sugestões de pauta e as datas estão como "[DATA]". Definir como publicar os posts toda semana (ex.: Astro com arquivos Markdown ou um CMS)
+- [ ] Fotos: enviar pelo painel (retrato, fotos de arquivo, galeria com 6 fotos)
+- [ ] Vídeo institucional: colar o link do YouTube ou Vimeo no painel (Páginas → Sobre → quadro de destaque)
+- [x] Blog: publicação pelo painel `/admin`. As sugestões de pauta estão como rascunho
 - [ ] Newsletter: o formulário ainda não envia para nenhum serviço
 - [ ] Assinatura manuscrita do Yan no lugar do nome em texto, mais adiante
 - [x] Favicon: quadrado arredondado preto com "YB" em DM Serif Display (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`)

@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import p from '../../../content/paginas/blog.json';
+import { inline, dataExtenso } from '../../lib/texto';
+import { postsPublicados, TEMAS } from '../../lib/posts';
+
+const css = `
+body{margin:0;background:#0B0B0B;font-family:Inter,system-ui,sans-serif}
+a{color:inherit}a:hover{opacity:.75}
+@keyframes up{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+.in1{animation:up 1.2s cubic-bezier(.2,.7,.2,1) both}
+.in2{animation:up 1.2s .4s cubic-bezier(.2,.7,.2,1) both}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.card{transition:transform .3s}.card:hover{transform:translateY(-4px)}
+@keyframes mi{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.mi{animation:mi .8s cubic-bezier(.2,.7,.2,1) both}
+`;
+
+const posts = await postsPublicados();
+const destaque = posts.find((x) => x.data.destaque);
+const lista = posts.filter((x) => x !== destaque);
+const temasUsados = [...new Set(lista.map((x) => x.data.tema))].sort((a, b) => {
+  const ia = TEMAS.indexOf(a), ib = TEMAS.indexOf(b);
+  return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+});
+---
+<Base titulo={p.seo.titulo} descricao={p.seo.descricao} caminho="/blog/" css={css}>
+
+<section style="padding:clamp(64px,9vw,120px) 6vw 64px">
+<div style="max-width:1200px;margin:0 auto">
+<p class="in1" style="margin:0 0 24px;font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#9A9A9A">{p.abertura.rotulo}</p>
+<h1 class="in1" style="margin:0;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(52px,8vw,120px);line-height:.95" set:html={inline(p.abertura.titulo)}></h1>
+<p class="in2" style="margin:32px 0 0;font-size:clamp(17px,1.5vw,21px);line-height:1.7;font-weight:300;color:#BDBDBD;max-width:620px" set:html={inline(p.abertura.texto)}></p>
+</div>
+</section>
+
+<section style="background:#F2F2F2;color:#0B0B0B;padding:64px 6vw clamp(96px,10vw,140px)">
+<div style="max-width:1200px;margin:0 auto">
+
+{posts.length === 0 && (
+  <p style="margin:0;padding:48px 0;font-family:'DM Serif Display',serif;font-size:clamp(28px,3.4vw,44px);line-height:1.25;max-width:860px" set:html={inline(p.sem_textos)}></p>
+)}
+
+{destaque && (
+  <a href={`/blog/${destaque.id}`} class="card" style="display:flex;flex-wrap:wrap;gap:24px 64px;text-decoration:none;padding:48px 0 56px;border-bottom:1px solid #C8C8C8">
+  <div style="flex:1 1 220px">
+  <p style="margin:0;font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#555">Destaque · {destaque.data.tema}</p>
+  <p style="margin:12px 0 0;font-size:14px;color:#555">{dataExtenso(destaque.data.data)} · {destaque.minutos} min de leitura</p>
+  </div>
+  <div style="flex:999 1 560px;min-width:0">
+  <h2 style="margin:0;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(36px,4.5vw,64px);line-height:1.05">{destaque.data.titulo}</h2>
+  {destaque.data.resumo && <p style="margin:20px 0 0;font-size:18px;line-height:1.7;font-weight:300;color:#333;max-width:640px">{destaque.data.resumo}</p>}
+  </div>
+  </a>
+)}
+
+{lista.length > 0 && temasUsados.length > 1 && (
+  <div style="margin:48px 0 40px;display:flex;flex-wrap:wrap;gap:10px" role="group" aria-label="Filtrar por tema">
+  <button type="button" class="chip is-on" data-filter="Todos" aria-pressed="true">Todos</button>
+  {temasUsados.map((t) => <button type="button" class="chip" data-filter={t} aria-pressed="false">{t}</button>)}
+  </div>
+)}
+
+{lista.length > 0 && (
+  <div style={`display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px${temasUsados.length > 1 ? '' : ';margin-top:48px'}`}>
+  {lista.map((x) => (
+    <a href={`/blog/${x.id}`} class="card post" data-cat={x.data.tema} style="display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:280px;box-sizing:border-box;padding:32px;background:#FFFFFF;border:1px solid #DCDCDC;border-radius:12px;text-decoration:none">
+    <div>
+    <p style="margin:0;font-size:12px;letter-spacing:0.24em;text-transform:uppercase;color:#555">{x.data.tema}</p>
+    <h3 style="margin:16px 0 0;font-family:'DM Serif Display',serif;font-weight:400;font-size:28px;line-height:1.15">{x.data.titulo}</h3>
+    {x.data.resumo && <p style="margin:12px 0 0;font-size:15px;line-height:1.6;font-weight:300;color:#333">{x.data.resumo}</p>}
+    </div>
+    <p style="margin:0;font-size:13px;color:#555">{dataExtenso(x.data.data)} · {x.minutos} min de leitura</p>
+    </a>
+  ))}
+  </div>
+)}
+</div>
+</section>
+
+<Newsletter />
+</Base>

@@ -1,0 +1,15 @@
+---
+// Foto enviada pelo painel. Sem foto, mostra o espaço reservado com a descrição.
+interface Props {
+  imagem?: string | null;
+  descricao?: string;
+  caixa: string; // tamanho e proporção (vale para a foto e para o espaço reservado)
+  fundo: string; // cor de fundo e texto do espaço reservado
+  classe?: string;
+  carregarAntes?: boolean;
+}
+const { imagem, descricao = '', caixa, fundo, classe, carregarAntes = false } = Astro.props;
+---
+{imagem
+  ? <img src={imagem} alt={descricao} class={classe} loading={carregarAntes ? 'eager' : 'lazy'} decoding="async" style={`${caixa};display:block;max-width:100%;min-width:0;object-fit:cover;background:#1C1C1C`} />
+  : <div data-picture-slot class={classe} style={`${caixa};${fundo};display:flex;align-items:center;justify-content:center;letter-spacing:0.1em;text-transform:uppercase`}>{descricao}</div>}
