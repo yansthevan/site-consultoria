@@ -16,9 +16,21 @@
   "numeros": {
     "rotulo": "Em números",
     "itens": [
-      { "valor": 17, "sufixo": "×", "descricao": "o faturamento, seis anos após minha entrada na empresa" },
-      { "valor": 60, "sufixo": "+", "descricao": "pessoas no grupo, cerca de 50 só na fábrica" },
-      { "valor": 5, "sufixo": "", "descricao": "marcas construídas dentro do mesmo grupo" }
+      {
+        "valor": 17,
+        "sufixo": "×",
+        "descricao": "aumento de faturamento em apenas seis anos após minha entrada na empresa"
+      },
+      {
+        "valor": 60,
+        "sufixo": "+",
+        "descricao": "pessoas no grupo, sendo 50 sob minha gestão "
+      },
+      {
+        "valor": 0,
+        "sufixo": "",
+        "descricao": ""
+      }
     ]
   },
   "como_trabalho": {
@@ -26,9 +38,18 @@
     "titulo": "Presente na empresa, olhando o todo.",
     "link_texto": "Ver a consultoria em detalhes →",
     "itens": [
-      { "titulo": "Finanças", "texto": "DRE, ponto de equilíbrio e fluxo de caixa que mostram onde a empresa realmente ganha dinheiro." },
-      { "titulo": "Gestão", "texto": "Indicadores, processos e políticas internas para decidir com clareza e menos improviso." },
-      { "titulo": "Pessoas e produção", "texto": "Estrutura, cargos e rotina de produção organizados para a empresa crescer sem depender do dono." }
+      {
+        "titulo": "Finanças",
+        "texto": "DRE, ponto de equilíbrio e fluxo de caixa que mostram onde a empresa realmente ganha dinheiro."
+      },
+      {
+        "titulo": "Gestão",
+        "texto": "Indicadores, processos e políticas internas para decidir com clareza e menos improviso."
+      },
+      {
+        "titulo": "Pessoas e produção",
+        "texto": "Estrutura, cargos e rotina de produção organizados para a empresa crescer sem depender do dono."
+      }
     ]
   },
   "contato": {
