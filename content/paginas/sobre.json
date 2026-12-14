@@ -15,25 +15,34 @@
       "tipo": "capitulo",
       "rotulo": "Origem",
       "titulo": "Chapecó, entre a matemática e o balcão.",
-      "texto": "Nasci em Chapecó, filho de uma professora de matemática e de um vendedor de gôndolas para supermercados. Cresci ouvindo sobre lojas, layouts e clientes, e vendo meu pai tentar empreender no mesmo ramo.\n\nSem perceber, aprendi cedo as duas coisas que mais uso hoje: olhar para os números e entender o varejo por dentro."
+      "texto": "Nasci em Chapecó, Santa Catarina, filho de uma professora de matemática e de um vendedor de gôndolas para supermercados.\n\nObservei por anos meu pai tentar empreender nesse ramo, com muitas idas e vindas entre representante e empresário. \n"
     },
     {
       "tipo": "fotos",
       "fotos": [
-        { "imagem": "", "descricao": "Foto de arquivo · família ou infância" }
+        {
+          "imagem": "",
+          "descricao": "Foto de arquivo · família ou infância"
+        }
       ]
     },
     {
       "tipo": "capitulo",
       "rotulo": "Formação",
-      "titulo": "Mágico, cineasta, produtor audiovisual.",
-      "texto": "Quando jovem, queria ser mágico ou cineasta. Passei por Publicidade e Propaganda e me formei em Produção Audiovisual pela Unochapecó, em 2016.\n\nDo audiovisual ficou o jeito de pensar: roteiro, equipe, prazo e entrega. Mais tarde vieram os MBAs em Estratégia de Negócios, pela Unoesc, e em Gestão Comercial, pela FGV."
+      "titulo": "Da publicidade para a gestão.",
+      "texto": "Quando criança, sonhava em trabalhar como mágico ou cineasta. Segui o caminho do segundo e me formei em Produção Audiovisual pela Unochapecó em 2016, após uma breve passagem pelo curso de Publicidade e Propaganda na mesma universidade.\n\nNão segui carreira na publicidade, no cinema nem na mágica, mas trouxe de todos eles a vontade de encantar as pessoas.\n\nLogo em seguida, dei os primeiros passos nos estudos voltados para a área de gestão: fiz um MBA em Estratégia de Negócios pela Unoesc e um MBA em Gestão Comercial pela FGV. \n\n"
     },
     {
       "tipo": "fotos",
       "fotos": [
-        { "imagem": "", "descricao": "Arquivo · faculdade" },
-        { "imagem": "", "descricao": "Arquivo · bastidores de gravação" }
+        {
+          "imagem": "",
+          "descricao": "Arquivo · faculdade"
+        },
+        {
+          "imagem": "",
+          "descricao": "Arquivo · bastidores de gravação"
+        }
       ]
     },
     {
@@ -45,7 +54,10 @@
     {
       "tipo": "fotos",
       "fotos": [
-        { "imagem": "", "descricao": "Foto de arquivo · fábrica nos primeiros anos" }
+        {
+          "imagem": "",
+          "descricao": "Foto de arquivo · fábrica nos primeiros anos"
+        }
       ]
     },
     {
@@ -69,12 +81,30 @@
   "arquivo": {
     "rotulo": "Arquivo",
     "fotos": [
-      { "imagem": "", "descricao": "Foto 1" },
-      { "imagem": "", "descricao": "Foto 2" },
-      { "imagem": "", "descricao": "Foto 3" },
-      { "imagem": "", "descricao": "Foto 4" },
-      { "imagem": "", "descricao": "Foto 5" },
-      { "imagem": "", "descricao": "Foto 6" }
+      {
+        "imagem": "",
+        "descricao": "Foto 1"
+      },
+      {
+        "imagem": "",
+        "descricao": "Foto 2"
+      },
+      {
+        "imagem": "",
+        "descricao": "Foto 3"
+      },
+      {
+        "imagem": "",
+        "descricao": "Foto 4"
+      },
+      {
+        "imagem": "",
+        "descricao": "Foto 5"
+      },
+      {
+        "imagem": "",
+        "descricao": "Foto 6"
+      }
     ]
   },
   "contato": {
