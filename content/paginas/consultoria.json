@@ -11,11 +11,11 @@
   "para_quem": {
     "rotulo": "Para quem é",
     "titulo": "A maioria das empresas trava em um destes dois pontos: o empresário ou não sabe *o que fazer* ou não consegue *fazer acontecer.*",
-    "texto": "Já vivi os dois lados. Por isso atuo nas duas frentes.",
+    "texto": "Já vivi os dois lados. Por isso atuo em ambas as maneiras.",
     "cartoes": [
       {
         "titulo": "Não sabe o que fazer",
-        "texto": "A empresa chegou a um patamar e parou de crescer. Ou cresceu rápido demais e os processos não acompanharam.\n\nTodo caminho à frente parece travado.",
+        "texto": "A empresa chegou a um patamar e o crescimento estagnou, ou cresceu rápido demais e os processos não acompanharam.\n\nOs caminhos à frente parecem travados.",
         "papel_rotulo": "Meu papel: estratégia",
         "papel_texto": "Entro com diagnóstico e ferramentas de gestão para destravar o negócio e definir, junto com você, o próximo passo."
       },
@@ -23,10 +23,10 @@
         "titulo": "Não consegue fazer acontecer",
         "texto": "Metas, planos e processos estão definidos e escritos. Mas a equipe não segue.\n\nE, pela proximidade com o time, fica difícil para o dono provocar a mudança necessária.",
         "papel_rotulo": "Meu papel: execução",
-        "papel_texto": "Entro para executar junto: presente na operação, ao lado da equipe, cobrando metas, resultados e evolução constante."
+        "papel_texto": "Entro para executar junto: presente na operação, ao lado da equipe, revisando os objetivos e cobrando metas, resultados e evolução constante."
       }
     ],
-    "fecho": "Em ambos os casos, a solução é mais simples do que parece. O primeiro passo é seu: me chamar para ajudar no seu negócio. Os próximos, damos *juntos.*",
+    "fecho": "Em ambos os casos, a solução é simples. \nO primeiro passo é seu: me chamar para ajudar no seu negócio. Os próximos, damos *juntos.*",
     "botao": "Dar o primeiro passo"
   },
   "frentes": [
@@ -61,16 +61,6 @@
       ]
     },
     {
-      "nome": "Tecnologia",
-      "resumo": "Criação de aplicativos feitos sob medida para tirar o trabalho repetitivo das mãos da equipe.",
-      "itens": [
-        "Mapeamento dos processos que podem ser automatizados",
-        "Criação de aplicativos próprios e integração com ERP ",
-        "Inteligência artificial aplicada ao dia a dia da empresa",
-        "Painéis de indicadores atualizados sem planilha manual"
-      ]
-    },
-    {
       "nome": "Operacional",
       "resumo": "Seu negócio precisa de rotinas operacionais para funcionar sem grandes gargalos. O que pode ser feito pode ser medido, e o que pode ser medido pode ser gerenciado.",
       "itens": [
@@ -78,6 +68,16 @@
         "Estabelecer indicadores voltados à produção ou prestação de serviço",
         "Atualizar procedimentos operacionais padrões (POPs) e facilitação de onboarding",
         "Acompanhamento com os responsáveis de cada setor"
+      ]
+    },
+    {
+      "nome": "Tecnologia",
+      "resumo": "Criação de aplicativos feitos sob medida para tirar o trabalho repetitivo das mãos da equipe.",
+      "itens": [
+        "Mapeamento dos processos que podem ser automatizados",
+        "Criação de aplicativos próprios e integração com ERP ",
+        "Inteligência artificial aplicada ao dia a dia da empresa",
+        "Painéis de indicadores atualizados sem planilha manual"
       ]
     }
   ],
