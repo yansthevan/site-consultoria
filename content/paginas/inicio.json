@@ -25,11 +25,6 @@
         "valor": 60,
         "sufixo": "+",
         "descricao": "pessoas no grupo, sendo 50 sob minha gestão "
-      },
-      {
-        "valor": 0,
-        "sufixo": "",
-        "descricao": ""
       }
     ]
   },
@@ -39,16 +34,16 @@
     "link_texto": "Ver a consultoria em detalhes →",
     "itens": [
       {
+        "titulo": "Estratégia e Gestão",
+        "texto": "Definir os objetivos da empresa e trabalhar para chegar lá."
+      },
+      {
         "titulo": "Finanças",
         "texto": "DRE, ponto de equilíbrio e fluxo de caixa que mostram onde a empresa realmente ganha dinheiro."
       },
       {
-        "titulo": "Gestão",
-        "texto": "Indicadores, processos e políticas internas para decidir com clareza e menos improviso."
-      },
-      {
-        "titulo": "Pessoas e produção",
-        "texto": "Estrutura, cargos e rotina de produção organizados para a empresa crescer sem depender do dono."
+        "titulo": "Operação",
+        "texto": "Estrutura, cargos e rotinas da operação organizados para a empresa crescer sem depender do dono."
       }
     ]
   },
