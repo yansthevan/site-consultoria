@@ -31,16 +31,6 @@
   },
   "frentes": [
     {
-      "nome": "Gestão",
-      "resumo": "Saber onde a empresa ganha e perde dinheiro, e quem é responsável pelo quê.",
-      "itens": [
-        "DRE gerencial e fluxo de caixa que o dono entende",
-        "Ponto de equilíbrio e margem por produto ou serviço",
-        "Organograma, cargos e descrições de função",
-        "Políticas internas: comercial, salarial e de produção"
-      ]
-    },
-    {
       "nome": "Estratégia",
       "resumo": "Decidir para onde ir e, principalmente, o que deixar de fazer.",
       "itens": [
@@ -48,6 +38,16 @@
         "Planejamento estratégico anual em uma página",
         "Metas e prioridades por trimestre",
         "Expansão para novas regiões, produtos ou canais"
+      ]
+    },
+    {
+      "nome": "Gestão",
+      "resumo": "Saber onde a empresa ganha e perde dinheiro, e quem é responsável pelo quê.",
+      "itens": [
+        "DRE gerencial e fluxo de caixa que o dono entende",
+        "Ponto de equilíbrio e margem por produto ou serviço",
+        "Organograma, cargos e descrições de função",
+        "Políticas internas: comercial, salarial e de produção"
       ]
     },
     {
@@ -62,22 +62,22 @@
     },
     {
       "nome": "Tecnologia",
-      "resumo": "Usar sistemas e inteligência artificial para tirar o trabalho repetitivo das mãos da equipe.",
+      "resumo": "Criação de aplicativos feitos sob medida para tirar o trabalho repetitivo das mãos da equipe.",
       "itens": [
         "Mapeamento dos processos que podem ser automatizados",
-        "Escolha e implantação de sistemas como ERP e CRM",
+        "Criação de aplicativos próprios e integração com ERP ",
         "Inteligência artificial aplicada ao dia a dia da empresa",
         "Painéis de indicadores atualizados sem planilha manual"
       ]
     },
     {
-      "nome": "Aplicativos",
-      "resumo": "Ferramentas sob medida, feitas para o jeito que a sua empresa trabalha.",
+      "nome": "Operacional",
+      "resumo": "Seu negócio precisa de rotinas operacionais para funcionar sem grandes gargalos. O que pode ser feito pode ser medido, e o que pode ser medido pode ser gerenciado.",
       "itens": [
-        "Apps internos para orçamentos, aprovações e produção",
-        "Desenvolvidos por mim, em semanas e não em meses",
-        "Integrados às planilhas e sistemas que já existem",
-        "Ajustados conforme o uso da equipe no dia a dia"
+        "Criação de rotinas da operação",
+        "Estabelecer indicadores voltados à produção ou prestação de serviço",
+        "Atualizar procedimentos operacionais padrões (POPs) e facilitação de onboarding",
+        "Acompanhamento com os responsáveis de cada setor"
       ]
     }
   ],
@@ -85,16 +85,28 @@
     "rotulo": "Como funciona",
     "titulo": "Quatro etapas, do diagnóstico ao resultado.",
     "etapas": [
-      { "titulo": "Diagnóstico", "texto": "Conversas com o dono e a equipe, e uma análise dos números para entender onde está o problema de verdade." },
-      { "titulo": "Plano", "texto": "Prioridades claras, com responsáveis e prazos, numa página que todo mundo entende." },
-      { "titulo": "Execução", "texto": "Presença na empresa, lado a lado com a equipe, para tirar o plano do papel." },
-      { "titulo": "Indicadores", "texto": "Acompanhamento dos números para medir o avanço e ajustar a rota." }
+      {
+        "titulo": "Diagnóstico",
+        "texto": "Conversas com o dono e a equipe, e uma análise dos números para entender onde está o problema de verdade."
+      },
+      {
+        "titulo": "Plano",
+        "texto": "Prioridades claras, com responsáveis e prazos, numa aplicativo exclusivo da sua empresa de fácil acesso."
+      },
+      {
+        "titulo": "Execução",
+        "texto": "Presença na empresa, lado a lado com a equipe, para tirar o plano do papel."
+      },
+      {
+        "titulo": "Acompanhamento",
+        "texto": "Acompanhamento semanal dos números para medir o avanço e ajustar a rota sempre que necessário."
+      }
     ]
   },
   "formato": {
     "rotulo": "Formato",
     "titulo": "Sob medida para cada empresa",
-    "texto": "Frequência, escopo e investimento são definidos depois do diagnóstico, de acordo com o tamanho e o momento da sua empresa.",
+    "texto": "Frequência, escopo e investimento definidos depois do diagnóstico, de acordo com o tamanho e o momento da sua empresa.",
     "botao": "Agendar um diagnóstico"
   },
   "contato": {
