@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Assinatura de e-mail · Yan Begnini</title>
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<style>
+  body{margin:0;background:#F2F2F2;color:#0B0B0B;font-family:Inter,Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6}
+  main{max-width:640px;margin:0 auto;padding:48px 24px}
+  h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:32px;margin:0 0 8px}
+  .quadro{background:#fff;border:1px solid #ddd;border-radius:8px;padding:28px;margin:24px 0}
+  button{background:#0B0B0B;color:#F2F2F2;border:0;border-radius:6px;padding:12px 20px;font:inherit;cursor:pointer}
+  #aviso{margin-left:12px;color:#B5643C}
+  ol{padding-left:20px}
+  code{background:#e6e6e6;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Assinatura de e-mail</h1>
+  <p>Clique em “Copiar assinatura” e cole no campo de assinatura do seu programa de e-mail.</p>
+
+  <div class="quadro">
+    <div id="assinatura">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Inter,Arial,Helvetica,sans-serif;color:#0B0B0B">
+  <tr>
+    <td style="padding:0">
+      <a href="https://yan.pro.br" style="text-decoration:none"><img src="https://yan.pro.br/assets/email/assinatura-logo.png" width="165" height="60" alt="Yan Begnini · Gestão" style="display:block;border:0;width:165px;height:60px"></a>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:8px 0 0 4px;font-size:12px;line-height:1.7;color:#555555">
+      <a href="mailto:yan@yan.pro.br" style="color:#0B0B0B;text-decoration:none">yan@yan.pro.br</a>
+      <span style="color:#B5643C">&nbsp;·&nbsp;</span>
+      <a href="https://wa.me/5549999834104" style="color:#0B0B0B;text-decoration:none">(49) 99983-4104</a><br>
+      <a href="https://yan.pro.br" style="color:#0B0B0B;text-decoration:none">yan.pro.br</a>
+      <span style="color:#B5643C">&nbsp;·&nbsp;</span>
+      Chapecó, SC
+    </td>
+  </tr>
+</table>
+    </div>
+  </div>
+
+  <p><button type="button" id="copiar">Copiar assinatura</button><span id="aviso" role="status"></span></p>
+
+  <h2 style="font-size:17px;margin-top:40px">Gmail (no computador)</h2>
+  <ol>
+    <li>Engrenagem → <strong>Ver todas as configurações</strong> → aba <strong>Geral</strong>.</li>
+    <li>Em <strong>Assinatura</strong>, clique em <strong>Criar nova</strong>, dê um nome e cole (<code>Ctrl+V</code>).</li>
+    <li>Logo abaixo, escolha essa assinatura para <strong>novos e-mails</strong> e <strong>respostas</strong>.</li>
+    <li>Role até o fim e clique em <strong>Salvar alterações</strong>.</li>
+  </ol>
+
+  <h2 style="font-size:17px;margin-top:32px">Outlook</h2>
+  <ol>
+    <li><strong>Configurações</strong> → <strong>Contas</strong> → <strong>Assinaturas</strong> → <strong>Nova assinatura</strong>.</li>
+    <li>Cole (<code>Ctrl+V</code>), salve e escolha como padrão para novas mensagens e respostas.</li>
+  </ol>
+
+  <p style="color:#777;font-size:13px;margin-top:32px">No celular, os aplicativos do Gmail e do Outlook usam uma assinatura própria, só de texto. A assinatura com imagem vale para os e-mails enviados pelo computador e pelo navegador.</p>
+</main>
+<script>
+  const aviso = document.getElementById('aviso');
+  document.getElementById('copiar').addEventListener('click', async () => {
+    const el = document.getElementById('assinatura');
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([el.innerHTML], { type: 'text/html' }),
+        'text/plain': new Blob([el.innerText], { type: 'text/plain' })
+      })]);
+    } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(el);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      document.execCommand('copy'); s.removeAllRanges();
+    }
+    aviso.textContent = 'Copiada. Agora é só colar.';
+  });
+</script>
+</body>
+</html>
